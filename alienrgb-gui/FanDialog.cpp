@@ -19,7 +19,7 @@ extern string GetFanName(int ind, bool forTray = false);
 extern HANDLE ocStopEvent;
 extern void DrawFan();
 
-const char* pModes[] = { "Off", "Enabled", "Aggressive", "Efficient", "Efficient aggressive", "" };
+const char* pModes[] = { "关闭", "启用", "激进", "高效", "高效激进", "" };
 
 BOOL CALLBACK TabFanDialog(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 {
@@ -130,7 +130,7 @@ BOOL CALLBACK TabFanDialog(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam
     } break;
     case WM_APP + 2:
         EnableWindow(power_list, (bool)lParam);
-        SetWindowText(GetDlgItem(hDlg, IDC_BUT_OVER), (bool)lParam ? "Check\n Max. boost" : "Stop check");
+        SetWindowText(GetDlgItem(hDlg, IDC_BUT_OVER), (bool)lParam ? "Check\n Max. boost" : "停止检测");
         break;
     case WM_NOTIFY:
         switch (((NMHDR*)lParam)->idFrom) {

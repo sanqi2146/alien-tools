@@ -190,7 +190,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 	auto grids = conf->afx_dev.GetGrids();
 	if (grids->empty()) {
-		grids->push_back({ 0, 20, 8, "Main" });
+		grids->push_back({ 0, 20, 8, "主" });
 		grids->back().grid = new AlienRGB_SDK::Afx_groupLight[20 * 8]{ 0 };
 	}
 	conf->mainGrid = &conf->afx_dev.GetGrids()->front();
@@ -396,7 +396,7 @@ void CreateTabControl(HWND parent, int tabsize, const char* names[], const DWORD
 	}
 }
 
-const char* mainTabs[] = { "Lights", "Fans and Power", "Profiles", "Settings" };
+const char* mainTabs[] = { "灯光", "风扇和电源", "配置", "设置" };
 const DWORD resTabs[] = { IDD_DIALOG_LIGHTS, IDD_DIALOG_FAN, IDD_DIALOG_PROFILES, IDD_DIALOG_SETTINGS };
 const DLGPROC procTabs[] = { (DLGPROC)TabLightsDialog, (DLGPROC)TabFanDialog, (DLGPROC)TabProfilesDialog, (DLGPROC)TabSettingsDialog };
 
@@ -458,7 +458,7 @@ BOOL CALLBACK MainDialog(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam) 
 			conf->Save();
 			fxhl->ClearAndRefresh(true);
 			fxhl->Refresh();
-			ShowNotification(&conf->niData, "Configuration saved!", "Configuration saved successfully.");
+			ShowNotification(&conf->niData, "Configuration saved!", "配置保存成功。");
 			break;
 		case IDC_PROFILE_EFFECTS:
 			conf->activeProfile->effmode = (IsDlgButtonChecked(hDlg, LOWORD(wParam)) == BST_CHECKED);

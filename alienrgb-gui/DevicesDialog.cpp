@@ -47,11 +47,11 @@ AlienRGB_SDK::Afx_device* activeDevice = NULL;
 void ResetPower()
 {
 	if (activeDevice->present && activeDevice->dev->version < AlienRGB_SDK::API_V5) {
-		ShowNotification(&conf->niData, "Warning", "Reassigning power button, please wait...");
+		ShowNotification(&conf->niData, "警告", "正在重新分配电源按键, 请稍候...");
 		AlienRGB_SDK::Afx_lightblock act{ (byte)(keySetLight->flags & ALIENRGB_FLAG_POWER ?
 			 keySetLight->lightid : 127), {{AlienRGB_SDK::AlienFX_A_Power, 3, 0x64}, {AlienRGB_SDK::AlienFX_A_Power, 3, 0x64}} };
 		activeDevice->dev->SetPowerAction(&act);
-		ShowNotification(&conf->niData, "Warning", "You may need to reset light system hardware!");
+		ShowNotification(&conf->niData, "警告", "你可能需要重置灯光系统硬件!");
 	}
 }
 
@@ -143,7 +143,7 @@ void SetLightInfo() {
 	fxhl->TestLight(activeDevice, eLid);
 	keySetLight = conf->afx_dev.GetMappingByDev(activeDevice, eLid);
 	SetDlgItemText(dDlg, IDC_EDIT_NAME, keySetLight ? keySetLight->name.c_str() : "<unused>");
-	SetDlgItemText(dDlg, IDC_STATIC_SCANCODE, keySetLight && keySetLight->scancode ? GetKeyName((WORD)keySetLight->scancode).c_str() : "Off");
+	SetDlgItemText(dDlg, IDC_STATIC_SCANCODE, keySetLight && keySetLight->scancode ? GetKeyName((WORD)keySetLight->scancode).c_str() : "关闭");
 	SetDlgItemInt(dDlg, IDC_LIGHTID, eLid, false);
 	CheckDlgButton(dDlg, IDC_ISPOWERBUTTON, keySetLight && keySetLight->flags & ALIENRGB_FLAG_POWER);
 	CheckDlgButton(dDlg, IDC_CHECK_INDICATOR, keySetLight && keySetLight->flags & ALIENRGB_FLAG_INDICATOR);

@@ -154,7 +154,7 @@ BOOL CALLBACK SelectLightsDialog(HWND hDlg, UINT message, WPARAM wParam, LPARAM 
 	return true;
 }
 
-static const string gaugetypes[] = { "Off", "Horizontal", "Vertical", "Diagonal (left)", "Diagonal (right)", "Radial", ""};
+static const string gaugetypes[] = { "关闭", "水平", "垂直", "对角(左)", "对角(右)", "径向", ""};
 
 BOOL CALLBACK ZoneSelectionDialog(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam) {
 

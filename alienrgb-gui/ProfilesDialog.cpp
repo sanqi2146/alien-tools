@@ -25,10 +25,10 @@ extern const int* freqValues;
 profile* prof = NULL;
 AlienRGB_SDK::Afx_device* activeEffectDevice = NULL;
 
-const char* ge_names8[] = { "Off", "Color or Morph", "Pulse", "Back Morph", "Breath", "Spectrum",
-	"One key (K)", "Circle out (K)", "Wave out (K)", "Right wave (K)", "Default", "Rain Drop (K)",
-	"Wave", "Rainbow wave", "Circle wave", "Random white (K)", ""},
-	*ge_names5[] = { "Off", "Static", "Breathing", "Side Wave", "Dual Wave", "Pulse", "Morph", "Bounce", "Laser", "Rainbow", ""};
+const char* ge_names8[] = { "关闭", "颜色或渐变", "脉冲", "背景渐变", "呼吸", "频谱",
+	"单键 (K)", "扩散圆 (K)", "扩散波 (K)", "右向波 (K)", "默认", "雨滴 (K)",
+	"波浪", "彩虹波浪", "环形波浪", "随机白 (K)", ""},
+	*ge_names5[] = { "关闭", "静态", "呼吸", "侧向波浪", "双向波浪", "脉冲", "渐变", "弹跳", "激光", "彩虹", ""};
 /*
 	0 - off
 	1 - static color
@@ -41,7 +41,7 @@ const char* ge_names8[] = { "Off", "Color or Morph", "Pulse", "Back Morph", "Bre
 	12 - off
 	14 - rainbow
 */
-const char* cModeNames[] = { "Single-color", "Multi-color", "Rainbow", ""};
+const char* cModeNames[] = { "单色", "多色", "彩虹", ""};
 const int ge_types8[]{ 0,1,2,3,7,8,9,10,11,12,13,14,15,16,17,18 }, ge_types5[]{ 0,1,2,3,4,8,9,10,11,14 };
 
 deviceeffect* FindDevEffect(int type, bool remove = false) {
@@ -241,7 +241,7 @@ void ReloadProfSettings(HWND hDlg) {
 	CheckDlgButton(hDlg, IDC_TRIGGER_POWER_BATTERY, prof && prof->triggerFlags & PROF_TRIGGER_BATTERY);
 	CheckDlgButton(hDlg, IDC_TRIGGER_KEYS, prof && prof->triggerkey);
 
-	SetDlgItemText(hDlg, IDC_TRIGGER_KEYS, ("Keyboard (" + (prof && prof->triggerkey ? GetKeyName(prof->triggerkey) : "Off") + ")").c_str());
+	SetDlgItemText(hDlg, IDC_TRIGGER_KEYS, ("Keyboard (" + (prof && prof->triggerkey ? GetKeyName(prof->triggerkey) : "关闭") + ")").c_str());
 	SetDlgItemText(hDlg, IDC_SCRIPT_NAME, prof ? prof->script.c_str() : NULL);
 
 	UpdateCombo(GetDlgItem(hDlg, IDC_COMBO_FREQ), freqNames, prof ? prof->freqMode : 0, freqValues);
@@ -344,7 +344,7 @@ BOOL CALLBACK TabProfilesDialog(HWND hDlg, UINT message, WPARAM wParam, LPARAM l
 				}
 			}
 			else
-				ShowNotification(&conf->niData, "Error", "Can't delete last or default profile!");
+				ShowNotification(&conf->niData, "错误", "无法删除最后一个或默认配置!");
 			break;
 		case IDC_BUT_PROFRESET:
 			if (WarningBox(hDlg, "Do you really want to remove selected settings from this profile?")) {

@@ -14,7 +14,7 @@ extern FXHelper* fxhl;
 
 int effID = 0;
 
-const char* lightEffectNames[] { "Color", "Pulse", "Morph", "Breath", "Spectrum", "Rainbow", "" };
+const char* lightEffectNames[] { "ÑÕÉ«", "Âö³å", "½¥±ä", "ºôÎü", "ÆµÆ×", "²Êºç", "" };
 
 void SetEffectData(HWND hDlg) {
 	bool hasEffects = activeMapping && activeMapping->color.size();
