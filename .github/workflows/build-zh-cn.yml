@@ -19,7 +19,7 @@ jobs:
         run: python tools/ci_utf8_prepare.py
 
       - name: Build GUI tools (Release x64)
-        run: msbuild alien-tools.sln /p:Configuration=Release /p:Platform=x64 /p:VCToolsVersion=14.52.37025 /m /v:minimal /nologo
+        run: msbuild alien-tools.sln /p:Configuration=Release /p:Platform=x64 /p:VCToolsVersion=14.52.37025 /p:AdditionalOptions=/execution-charset:.936 /m /v:minimal /nologo
 
       - name: Collect binaries
         if: always()
