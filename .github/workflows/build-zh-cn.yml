@@ -18,7 +18,7 @@ jobs:
         uses: microsoft/setup-msbuild@v2
 
       - name: Build GUI tools (Release x64)
-        run: msbuild alien-tools.sln /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /m /v:minimal /nologo
+        run: msbuild alien-tools.sln /p:Configuration=Release /p:Platform=x64 /m /v:minimal /nologo
 
       - name: Collect binaries
         shell: pwsh
