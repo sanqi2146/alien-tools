@@ -1,0 +1,37 @@
+name: Build zh-CN
+
+on:
+  push:
+    branches: [zh-CN]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2025
+    env:
+      CL: /source-charset:gbk
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build GUI tools (Release x64)
+        run: msbuild alien-tools.sln /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /m /v:minimal /nologo
+
+      - name: Collect binaries
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path artifacts | Out-Null
+          Get-ChildItem -Recurse -Include *.exe,*.dll -Path . |
+            Where-Object { $_.FullName -match 'Release|x64' -and $_.FullName -notmatch '\\.git\\' } |
+            ForEach-Object { Copy-Item $_.FullName -Destination artifacts -Force }
+          Get-ChildItem artifacts | Select-Object Name, Length
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: alien-tools-zh-CN-x64
+          path: artifacts/*
+          if-no-files-found: warn
