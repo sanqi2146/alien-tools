@@ -17,6 +17,19 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
+      - name: Diagnose installed MSVC toolsets
+        shell: pwsh
+        run: |
+          Write-Host "=== VS installations ==="
+          & vswhere.exe -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath -all
+          Write-Host "=== MSVC toolset folders ==="
+          Get-ChildItem "C:\Program Files\Microsoft Visual Studio" -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+            $vc = Join-Path $_.FullName "Enterprise\VC\Tools\MSVC"
+            if (Test-Path $vc) { Get-ChildItem $vc -Directory | ForEach-Object { Write-Host $_.Name } }
+            $vc2 = Join-Path $_.FullName "Community\VC\Tools\MSVC"
+            if (Test-Path $vc2) { Get-ChildItem $vc2 -Directory | ForEach-Object { Write-Host $_.Name } }
+          }
+
       - name: Build GUI tools (Release x64)
         run: msbuild alien-tools.sln /p:Configuration=Release /p:Platform=x64 /m /v:minimal /nologo
 
