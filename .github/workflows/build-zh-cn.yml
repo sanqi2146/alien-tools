@@ -8,8 +8,6 @@ on:
 jobs:
   build:
     runs-on: windows-2025
-    env:
-      CL: /source-charset:gbk
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -17,23 +15,14 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Diagnose installed MSVC toolsets
-        shell: pwsh
-        run: |
-          Write-Host "=== VS installations ==="
-          & vswhere.exe -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath -all
-          Write-Host "=== MSVC toolset folders ==="
-          Get-ChildItem "C:\Program Files\Microsoft Visual Studio" -Directory -ErrorAction SilentlyContinue | ForEach-Object {
-            $vc = Join-Path $_.FullName "Enterprise\VC\Tools\MSVC"
-            if (Test-Path $vc) { Get-ChildItem $vc -Directory | ForEach-Object { Write-Host $_.Name } }
-            $vc2 = Join-Path $_.FullName "Community\VC\Tools\MSVC"
-            if (Test-Path $vc2) { Get-ChildItem $vc2 -Directory | ForEach-Object { Write-Host $_.Name } }
-          }
+      - name: Prepare UTF-8 sources for English-locale runner
+        run: python tools/ci_utf8_prepare.py
 
       - name: Build GUI tools (Release x64)
         run: msbuild alien-tools.sln /p:Configuration=Release /p:Platform=x64 /p:VCToolsVersion=14.52.37025 /m /v:minimal /nologo
 
       - name: Collect binaries
+        if: always()
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path artifacts | Out-Null
@@ -43,6 +32,7 @@ jobs:
           Get-ChildItem artifacts | Select-Object Name, Length
 
       - name: Upload artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: alien-tools-zh-CN-x64
