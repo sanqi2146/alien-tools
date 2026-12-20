@@ -18,8 +18,22 @@ jobs:
       - name: Prepare UTF-8 sources for English-locale runner
         run: python tools/ci_utf8_prepare.py
 
+      - name: Inject GBK execution charset props
+        shell: pwsh
+        run: |
+          @'
+          <Project>
+            <ItemDefinitionGroup>
+              <ClCompile>
+                <AdditionalOptions>%(AdditionalOptions) /execution-charset:.936</AdditionalOptions>
+              </ClCompile>
+            </ItemDefinitionGroup>
+          </Project>
+          '@ | Set-Content -Encoding utf8 "$env:RUNNER_TEMP\charset.props"
+
       - name: Build GUI tools (Release x64)
-        run: msbuild alien-tools.sln /p:Configuration=Release /p:Platform=x64 /p:VCToolsVersion=14.52.37025 /p:AdditionalOptions=/execution-charset:.936 /m /v:minimal /nologo
+        shell: cmd
+        run: msbuild alien-tools.sln /t:Rebuild /p:Configuration=Release /p:Platform=x64 /p:VCToolsVersion=14.52.37025 /p:ForceImportBeforeCppTargets="%RUNNER_TEMP%\charset.props" /m /v:minimal /nologo
 
       - name: Collect binaries
         if: always()
