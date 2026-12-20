@@ -2,13 +2,22 @@
 
 基于上游 [T-Troll/alien-tools](https://github.com/T-Troll/alien-tools) master 分支的简体中文界面分支。
 
-## 汉化范围
+## 汉化范围（仅图形界面工具）
 
-- **alienrgb-gui**：主程序界面全量中文
+本分支只汉化**有图形界面**的工具，命令行工具（alienfan-cli、alienrgb-cli）与库保持原样。
+
+- **alienrgb-gui**（AlienRGB 控制）：界面全量中文
   - `alienrgb-gui.rc`（UTF-16LE）：113 处对话框/菜单/按钮/标签文本
   - 10 个 cpp 文件（GBK）：99 处硬编码字符串 —— 灯效名、监控事件名、电源模式、下拉框选项、通知提示、错误警告
-- 保留全部 `&` 助记符（如 `退出(&X)`）、`\n` 换行、硬件缩写（TCC/XMP）、版权声明
-- **不翻译**配置键名、注册表路径、格式串、日志、命令、文件名、WMI 性能计数器名 —— 保证功能逻辑零改动
+- **alienfan-gui**（Alien 风扇控制，电源模式/风扇/TCC/XMP/G-Mode）：界面全量中文
+  - `alienfan-gui.rc`（UTF-16LE）：33 处菜单/按钮/标签
+  - `alienfan-gui.cpp`（GBK）：16 处提示/错误/状态字符串
+- **alien-mon**（Alien 监控器）：界面全量中文
+  - `alien-mon.rc`（UTF-16LE）：33 处菜单/按钮/复选框/标签
+  - `alien-mon.cpp`（GBK）：1 处托盘提示格式串
+- **不做**：alienfan-cli / alienrgb-cli（无界面）、各 SDK/库、LightFX（无实际界面文本）
+- 保留全部 `&` 助记符（如 `退出(&X)`）、`\n` 换行、硬件缩写（TCC/XMP/AWCC/OC）、版权声明
+- **不翻译**配置键名、注册表路径、格式符（%s/%d）、URL、日志、命令、文件名、WMI 性能计数器名、Windows 控件类名（Button/SysListView32）—— 保证功能逻辑零改动
 
 ## 编译要求
 
@@ -18,14 +27,16 @@
 
 ## 汉化脚本（可重复执行）
 
-改动集中在 `tools/` 下两个脚本，上游升级后重新跑一遍即可：
+改动集中在 `tools/` 下四个脚本，上游升级后按对应组件重跑即可：
 
 ```
-python tools/zh_cn_rc.py     # 汉化 .rc（UTF-16LE）
-python tools/zh_cn_cpp.py    # 汉化 cpp（转 GBK）
+python tools/zh_cn_rc.py          # alienrgb-gui.rc（UTF-16LE）
+python tools/zh_cn_cpp.py         # alienrgb-gui 的 cpp（GBK）
+python tools/zh_cn_alienfan_rc.py # alienfan-gui.rc（UTF-16LE）
+python tools/zh_cn_gui_rest.py    # alien-mon.rc + alienfan-gui.cpp + alien-mon.cpp
 ```
 
-脚本采用精确映射表 + 文件白名单，不会误伤功能字符串。
+脚本采用精确映射表 + 控件行白名单，保留 `&` 助记符与格式符，不会误伤功能字符串。路径基于仓库根目录，请在根目录执行。
 
 ## 说明
 

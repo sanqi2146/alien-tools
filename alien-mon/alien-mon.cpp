@@ -268,7 +268,7 @@ void UpdateTrayData(SENSOR* sen) {
 	else
 		sprintf_s(val, "00");
 
-	sprintf_s(niData->szTip, 128, "%s\nMin: %d\nCur: %d\nMax: %d", GetSensorName(sen), sen->min, sen->cur, sen->max);
+	sprintf_s(niData->szTip, 128, "%s\n最小: %d\n当前: %d\n最大: %d", GetSensorName(sen), sen->min, sen->cur, sen->max);
 
 	RECT clip{ 0,0,32,32 };
 
